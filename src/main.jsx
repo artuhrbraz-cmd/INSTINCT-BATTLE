@@ -38,7 +38,7 @@ root.innerHTML = `
 
 const notice = document.getElementById('notice');
 const modal = document.getElementById('modal');
-const showModal = (title, copy) => { document.getElementById('modal-title').textContent = title; document.getElementById('modal-copy').textContent = copy; modal.hidden = false; };
+const showModal = (title, copy) => { document.getElementById('modal-title').textContent = title; document.getElementById('modal-copy').textContent = copy; modal.hidden = false; modal.style.display = 'grid'; };
 document.querySelectorAll('[data-label]').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('selected'));
   if (button.classList.contains('nav-item')) button.classList.add('selected');
@@ -49,6 +49,8 @@ document.getElementById('sound').addEventListener('click', e => { e.currentTarge
 document.getElementById('create-room').addEventListener('click', () => showModal('CRIAR SALA','As salas privadas e o multiplayer serão ativados em uma próxima etapa.'));
 document.getElementById('join-room').addEventListener('click', () => showModal('ENTRAR NA SALA','O acesso por código ficará disponível quando o multiplayer estiver pronto.'));
 document.getElementById('play').addEventListener('click', () => showModal('A ARENA ESTÁ SENDO PREPARADA','Esta primeira versão é o lobby visual. As partidas serão implementadas nas próximas etapas.'));
-document.getElementById('close').addEventListener('click', () => modal.hidden = true);
-document.getElementById('understood').addEventListener('click', () => modal.hidden = true);
-modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+const closeModal = () => { modal.hidden = true; modal.style.display = 'none'; };
+document.getElementById('close').addEventListener('click', closeModal);
+document.getElementById('understood').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+modal.style.display = 'none';
