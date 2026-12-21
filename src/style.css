@@ -4,3 +4,64 @@
 @media(max-width:760px){.topbar{height:62px;padding:0 12px}.brand-mark{width:34px;height:34px}.brand strong{font-size:19px}.player-meta,.xp,.currency{display:none}.layout{display:grid;grid-template-columns:1fr;min-height:calc(100vh - 120px)}.sidebar{display:none}.rightbar{display:none}.stage{min-height:calc(100vh - 120px)}.stage-top{top:12px;left:13px;right:13px}.world-copy{top:25%;left:5%;z-index:3}.world-copy h1{font-size:clamp(46px,10vw,70px)}.world-copy p{font-size:9px}.hero-wrap{left:72%;top:18%;transform:translateX(-50%) scale(.75);transform-origin:top center}.world-bottom{left:12px;right:12px;bottom:12px}.world-stat:nth-child(2){display:none}.bottom-bar{height:58px;padding:0 10px}.status{font-size:8px;max-width:48%}.version{display:none}.play-button{min-width:175px;height:39px;font-size:9px;padding:0 9px}.sound{font-size:7px}}
 @media(max-height:520px) and (orientation:landscape){.topbar{height:54px}.layout{min-height:calc(100vh - 105px)}.stage{min-height:calc(100vh - 105px)}.world-copy{top:22%}.world-copy h1{font-size:54px;margin:10px 0}.hero-wrap{top:8%;transform:translateX(-50%) scale(.72);transform-origin:top center}.bottom-bar{height:51px}.sidebar,.rightbar{padding-top:12px}.side-bottom{bottom:12px}.stage-top{top:10px}}
 @media(orientation:portrait) and (max-width:760px){.stage{min-height:calc(100vh - 120px)}.world-copy{top:23%}.hero-wrap{left:75%;top:27%;transform:translateX(-50%) scale(.68)}.world-bottom{bottom:10px}}
+/* Full-screen responsive game shell */
+html,body,#root{width:100%;height:100%;margin:0;overflow:hidden}
+body{min-height:100%;overscroll-behavior:none}
+.shell{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.topbar{flex:0 0 64px;height:64px}
+.layout{flex:1 1 auto;min-height:0;height:calc(100dvh - 122px);padding:8px;overflow:hidden}
+.sidebar,.rightbar{min-height:0;overflow:hidden}
+.stage{height:100%;min-height:0}
+.bottom-bar{flex:0 0 58px;height:58px;min-height:58px}
+@media(max-width:900px){
+  .topbar{flex-basis:52px;height:52px}
+  .layout{height:calc(100dvh - 98px);padding:5px;grid-template-columns:132px minmax(0,1fr);gap:6px}
+  .sidebar{display:block;padding:10px 7px;border-radius:13px}
+  .sidebar .side-label{font-size:7px;margin:2px 4px 7px;letter-spacing:.6px}
+  .nav-item{height:32px;margin:4px 0;padding:0 6px;gap:6px;border-radius:8px;font-size:8px}
+  .nav-item span{font-size:13px}
+  .nav-item small{display:none}
+  .side-divider{margin:9px 4px}
+  .side-bottom{display:none}
+  .rightbar{display:none}
+  .stage{border-width:3px;border-radius:14px}
+  .stage-top{top:8px;left:10px;right:10px}
+  .season-tag{font-size:7px;padding:4px 7px}
+  .world-copy{top:24%;left:4%}
+  .world-copy h1{font-size:clamp(36px,7vw,58px);margin:9px 0}
+  .world-copy p{font-size:9px}
+  .hero-wrap{left:69%;top:8%;transform:translateX(-50%) scale(.65);transform-origin:top center}
+  .world-bottom{bottom:9px;left:3%;right:3%}
+  .world-stat{padding:5px 7px}
+  .world-stat b{font-size:7px}
+  .world-stat small{font-size:6px}
+  .bottom-bar{flex-basis:46px;height:46px;min-height:46px;padding:0 8px}
+  .status{font-size:7px}
+  .play-button{height:34px;min-width:150px;font-size:8px}
+}
+@media(max-width:900px) and (orientation:portrait){
+  .layout{grid-template-columns:1fr;height:calc(100dvh - 98px)}
+  .sidebar{display:none}
+  .stage{min-height:0}
+  .world-copy{top:18%;left:5%}
+  .world-copy h1{font-size:clamp(38px,11vw,58px)}
+  .hero-wrap{left:70%;top:19%;transform:translateX(-50%) scale(.58);transform-origin:top center}
+  .world-bottom{display:none}
+}
+@media(max-height:430px) and (orientation:landscape){
+  .topbar{flex-basis:44px;height:44px}
+  .brand-mark{width:30px;height:30px;font-size:17px}
+  .brand strong{font-size:17px}
+  .brand small{font-size:6px}
+  .layout{height:calc(100dvh - 84px);grid-template-columns:118px minmax(0,1fr)}
+  .sidebar{padding:7px 6px}
+  .nav-item{height:27px;margin:3px 0;font-size:7px}
+  .stage-top{top:6px}
+  .world-copy{top:22%}
+  .world-copy h1{font-size:clamp(34px,6vw,48px);margin:6px 0}
+  .world-copy p{font-size:8px}
+  .hero-wrap{top:2%;transform:translateX(-50%) scale(.54);transform-origin:top center}
+  .world-bottom{bottom:5px}
+  .bottom-bar{flex-basis:40px;height:40px;min-height:40px}
+  .play-button{height:30px}
+}
