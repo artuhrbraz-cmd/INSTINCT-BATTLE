@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Swords, Compass, Users, Trophy, Backpack, ShoppingBag, UserRound, Settings, Bell, Coins, Play, Plus, Copy, Volume2, X, Shield, Zap, Map } from 'lucide-react';
 
 const nav = [
@@ -21,6 +21,18 @@ function App() {
   const [roomCode, setRoomCode] = useState('');
   const [notice, setNotice] = useState('Bem-vindo à arena, combatente.');
   const [nickname] = useState('RECRUTA');
+
+  useEffect(() => {
+    const enterOnFirstTap = () => {
+      const root = document.documentElement;
+      if (!document.fullscreenElement && root.requestFullscreen) {
+        root.requestFullscreen().catch(() => {});
+      }
+      if (screen.orientation?.lock) screen.orientation.lock('landscape').catch(() => {});
+    };
+    document.addEventListener('pointerdown', enterOnFirstTap, { once: true, capture: true });
+    return () => document.removeEventListener('pointerdown', enterOnFirstTap, true);
+  }, []);
 
   const enterFullscreen = () => {
     const root = document.documentElement;
