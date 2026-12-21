@@ -22,7 +22,14 @@ function App() {
   const [notice, setNotice] = useState('Bem-vindo à arena, combatente.');
   const [nickname] = useState('RECRUTA');
 
+  const enterFullscreen = () => {
+    const root = document.documentElement;
+    if (!document.fullscreenElement && root.requestFullscreen) root.requestFullscreen().catch(() => {});
+    if (screen.orientation?.lock) screen.orientation.lock('landscape').catch(() => {});
+  };
+
   const select = (id, label) => {
+    enterFullscreen();
     setActive(id);
     if (id !== 'jogar') setNotice(label + ' estará disponível em uma próxima atualização.');
     else setNotice('Prepare-se. A arena está esperando.');
@@ -57,7 +64,7 @@ function App() {
       <aside className="rightbar"><div className="right-heading">CENTRAL <span>DE BATALHA</span></div><div className="event-card"><div className="event-art"><div className="event-orbit"/><Swords size={35}/><span>01</span></div><div className="event-info"><small>EVENTO DE ESTREIA</small><b>O DESPERTAR</b><p>Sua jornada começa aqui.</p><em>DISPONÍVEL EM BREVE</em></div></div><div className="right-heading quick-title">ACESSO RÁPIDO</div><div className="quick-grid">{shortcuts.map(item => {const Icon=item.icon;return <button key={item.id} onClick={()=>select(item.id,item.label)}><Icon size={19}/><span>{item.label}</span></button>})}</div><div className="room-card"><div className="room-head"><Users size={17}/><b>SALA PRIVADA</b><span>BETA</span></div><p>Reúna sua equipe e prepare uma partida.</p><button onClick={()=>setModal('room')}><Plus size={16}/> CRIAR SALA</button><button className="join-link" onClick={()=>setModal('join')}>ENTRAR COM CÓDIGO</button></div><div className="friends-note"><span className="online-dot"/> SISTEMA SOCIAL EM PREPARAÇÃO</div></aside>
     </div>
 
-    <footer className="bottom-bar"><div className="status"><span className="online-dot"/> {notice}</div><div className="version">INSTINCT BATTLE <b> BETA 0.1</b></div><button className="play-button" onClick={()=>setModal('play')}><Play size={19} fill="currentColor"/> ENTRAR NA ARENA <span>→</span></button></footer>
+    <footer className="bottom-bar"><div className="status"><span className="online-dot"/> {notice}</div><div className="version">INSTINCT BATTLE <b> BETA 0.1</b></div><button className="play-button" onClick={()=>{enterFullscreen();setModal('play')}}><Play size={19} fill="currentColor"/> ENTRAR NA ARENA <span>→</span></button></footer>
 
     {modal && <div className="modal-backdrop" onClick={()=>setModal('')}><div className="modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setModal('')}><X size={19}/></button><div className="modal-icon">{modal==='room'||modal==='join'?<Users/>:<Swords/>}</div><small>INSTINCT BATTLE · BETA 0.1</small><h2>{modal==='room'?'CRIAR SALA':modal==='join'?'ENTRAR NA SALA':'A ARENA ESTÁ SENDO PREPARADA'}</h2><p>{modal==='room'?'As salas privadas e o multiplayer serão ativados em uma próxima etapa.':modal==='join'?'O acesso por código ficará disponível quando o multiplayer estiver pronto.':'Esta primeira versão é o lobby visual. As partidas serão implementadas nas próximas etapas.'}</p>{modal==='join'&&<input value={roomCode} onChange={e=>setRoomCode(e.target.value)} placeholder="Digite o código da sala"/>}<button className="modal-action" onClick={()=>setModal('')}>ENTENDI</button></div></div>}
   </main>;
