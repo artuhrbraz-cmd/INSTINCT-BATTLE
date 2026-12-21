@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/models/zombie-walker.glb",
+      "destination": "https://vinish-models.pages.dev/zombies/zombie-walker.glb"
+    },
+    {
+      "source": "/models/zombie-brute.glb",
+      "destination": "https://vinish-models.pages.dev/zombies/zombie-brute.glb"
+    },
+    {
+      "source": "/models/assault-rifle.glb",
+      "destination": "https://tevy.dev/models/assault-rifle/v1/lod1.glb"
+    }
+  ]
+}
